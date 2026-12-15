@@ -15,7 +15,6 @@ const userSchema =new mongoose.Schema({
     },
     email: {
         type: String,
-        unique:true,
         required:[true,"Enter the email"],
         trim:true
     },
@@ -30,7 +29,7 @@ const userSchema =new mongoose.Schema({
         required:true,
         trim:true,
     },
-    refreshtoken:{
+    refreshToken:{
         type:String
     },
     
@@ -52,7 +51,7 @@ userSchema.pre("save",async function(){
 // acess tokenns-less time 
 // refresh tokens -long time
 userSchema.methods.isPasswordCorrect=async function(user_password,store_password){
-    return await bcrypt.compare(password,this.password);
+    return await bcrypt.compare(user_password,this.password);
 }
 userSchema.methods.createAccessToken=function(){
     return jwt.sign({

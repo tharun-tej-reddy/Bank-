@@ -1,6 +1,8 @@
 import CookieParser from "cookieparser";
 import { User } from "../models/user.models.js"
 import cookieParser from "cookie-parser";
+
+import { sendRegistrationEmail } from "../services/email.service.js";
 const userCreation=async (req,res)=>{
     const {username,password,email,phonenumber,fullname}=req.body;
     await User.create({
@@ -15,11 +17,12 @@ const userCreation=async (req,res)=>{
     .json({
         "message":"User created Sucessfully"
     });
+    await sendRegistrationEmail(email,fullname)
 }
 const userLogin=async (req,res)=>{
     const {username,password}=req.body;
     const user=await User.findOne({username});
-
+    
     if(!user){
        return  res.status(401)
         .json({
@@ -33,10 +36,10 @@ const userLogin=async (req,res)=>{
             "message":"username or password is incorrect"
         })
     }
-    const refreshtoken=user.createRefreshToken();
-    user.refreshtoken=refreshtoken;
-    const accesstoken=user.createAccessToken();
-    res.cookie("data",{username,accesstoken,refreshtoken});
+    const refreshToken=user.createRefreshToken();
+    user.refreshToken=refreshToken;
+    const acessToken=user.createAccessToken();
+    res.cookie("data",{username,acessToken,refreshToken});
     user.save();
     res.status(201)
     .json({
@@ -45,9 +48,19 @@ const userLogin=async (req,res)=>{
 }
 const passwordUpdate=async(req,res)=>{
     const {oldpassword,newpassword,confirmpassword}=req.body;
-    const username=req.cookies.data.username;
-    const user= await User.findOne({username});
-     
+    const cookieDetails=req.cookies.data;
+    if(!cookieDetails){
+         return res.status(404).josn({
+            "message":"You are not logged in please log in "
+        })
+    }
+    const user= await User.findOne({username:cookieDetails.username});
+    const refreshToken=cookieDetails.refreshToken;
+    if(!user.checkToken(refreshToken)){
+        return res.status(404).josn({
+            "message":"Please re-login"
+        })
+    }
     const isOldPasswordCorrect=user.isPasswordCorrect(user.password,oldpassword);
     if(!isOldPasswordCorrect){
         return res.status(401)
@@ -68,4 +81,7 @@ const passwordUpdate=async(req,res)=>{
         "message":"Password updated sucesfully"
     })
 }
-export {userCreation,userLogin,passwordUpdate}
+const logout=async(req,res)=>{
+    
+}
+export {userCreation,userLogin,passwordUpdate,logout}

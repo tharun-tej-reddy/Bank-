@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import { app } from "./src/app.js";
 import dns from "dns"
-import { connectDB } from "./src/config/db/connectDB.js";
+import { connectDB } from "./src/db/connectDB.js";
 dns.setServers(['8.8.8.8'])
 dotenv.config({
     path:"./.env"
