@@ -15,7 +15,7 @@ const accountSchema =new mongoose.Schema({
             message:"Status can be either Active ,Frozen or closed",
             
         },
-        default:"Active"
+        default:"ACTIVE"
 
         
     },

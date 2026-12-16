@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:3000/api/user/logout
+method: POST
+order: 3000

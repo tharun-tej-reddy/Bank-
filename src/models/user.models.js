@@ -77,7 +77,7 @@ userSchema.methods.createRefreshToken=function(){
     })
 }
 userSchema.methods.checkToken=async function(token){
-    return await jwt.compare(token,process.env.REFRESH_KEY);
+    return await jwt.verify(token,process.env.REFRESH_KEY);
 }
 
 export const User=mongoose.model("User",userSchema)

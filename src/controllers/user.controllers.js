@@ -1,5 +1,6 @@
 import CookieParser from "cookieparser";
 import { User } from "../models/user.models.js"
+import { TokenblackList } from "../models/blackList.models.js";
 import cookieParser from "cookie-parser";
 
 import { sendRegistrationEmail } from "../services/email.service.js";
@@ -81,7 +82,22 @@ const passwordUpdate=async(req,res)=>{
         "message":"Password updated sucesfully"
     })
 }
-const logout=async(req,res)=>{
-    
+const userLogout=async(req,res)=>{
+    const cookieDetails=req.cookies.data|| req.headers.authorization?.split(" ")[1]
+    if(!cookieDetails){
+        return res.status(200).json({
+            message:"User logged out successfully"
+        })
+    }
+    const token=cookieDetails.refreshToken;
+    console.log(token);
+    await TokenblackList.create({
+        token:token
+    })
+    res.clearCookie("data");
+    res.status(200).json({
+        message:"User logged out sucesfully"
+    })
+
 }
-export {userCreation,userLogin,passwordUpdate,logout}
+export {userCreation,userLogin,passwordUpdate,userLogout}
