@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:3000/api/user/loginaccount
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\":\"tharun\",\r
+
+    \    \"password\":\"tharun\"\r
+
+    }"
+order: 1000

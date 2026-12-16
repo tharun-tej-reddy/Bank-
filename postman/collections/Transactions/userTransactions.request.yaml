@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:3000/api/transaction/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"fromAccount\":\"\",\r
+
+    \    \"toAccount\":\"\",\r
+
+    \    \"amount\":\"\",\r
+
+    \    \"idempotencyKey\":\"\"\r
+
+    }"
+order: 2000

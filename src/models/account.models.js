@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import {User} from './user.models.js';
-
+import { Ledger } from './ledger.models.js';
 const accountSchema =new mongoose.Schema({
     user:{
         type:mongoose.Schema.Types.ObjectId,
@@ -11,7 +11,7 @@ const accountSchema =new mongoose.Schema({
     status:{
         type:String,
         enum:{
-            values:["Active","Frozen","Closed"],
+            values:["ACTIVE","FROZEN","CLOSED"],
             message:"Status can be either Active ,Frozen or closed",
             
         },
@@ -28,6 +28,42 @@ const accountSchema =new mongoose.Schema({
 },{timestamps:true});
 accountSchema.index({user:1,status:1});
 
+accountSchema.methods.getBalance =async function () {
+    
+    const balanceData=await Ledger.aggregate([
+        {$match:{account:this._id } },
+        {
+            $group:{
+                _id:null,
+                totalDebit:{
+                    $sum:{
+                        $cond:[
+                            {$eq:["$type","DEBIT"]},
+                            "$amount",
+                            0
+                        ]
+                    }
+                },
+                totalCredit:{
+                    $sum:{
+                        $cond:[
+                            {$eq:["$type","CREDIT"]},
+                            "$amount",
+                            0
+                        ]
+                    }
+                }
+
+            }
+        },{
+           $project:{
+            _id:0,
+            balance:{$subtract :["$totalCredit","$totalDebit"]}
+           } 
+        }
+    ])
+    return balanceData.length>0?balanceData[0].balance:0;
+} 
 
 export const Account =mongoose.model("Account",accountSchema);
 

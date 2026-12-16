@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:3000/api/transaction/system/intial-funds
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"toAccount\":\"\",\r
+
+    \    \"amount\":\"\",\r
+
+    \    \"idempotencyKey\":\"\"\r
+
+    }"
+order: 1000

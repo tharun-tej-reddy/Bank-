@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:3000/api/account/balance
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"accountId\":\"6b222dc6f19c5a3661589599\"\r
+
+    }"
+order: 3000

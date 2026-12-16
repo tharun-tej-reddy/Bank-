@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:3000/api/user/createaccount
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\":\"\",\r
+
+    \    \"password\":\"\",\r
+
+    \    \"email\":\"\",\r
+
+    \    \"phonenumber\":\"\",\r
+
+    \    \"fullname\":\"\"\r
+
+    \r
+
+    }"
+order: 2000
